@@ -19,19 +19,20 @@ liblouisutdml_la_CPPFLAGS = \
 	$(AM_CPPFLAGS) \
 	-DLBULIB
 liblouisutdml_la_CFLAGS =	\
-	$(BASE_DEPENDENCIES_CFLAGS)
+	$(BASE_DEPENDENCIES_CFLAGS) $(XSLT_CFLAGS)
 
 liblouisutdml_la_LDFLAGS =	\
 	-version-info \
 	$(LIBLOUISUTDML_CURRENT):$(LIBLOUISUTDML_REVISION):$(LIBLOUISUTDML_AGE) \
 	-no-undefined \
-	$(BASE_DEPENDENCIES_LIBS)
+	$(BASE_DEPENDENCIES_LIBS) $(XSLT_LIBS)
 
 liblouisutdml_la_SOURCES = \
 	change_table.c \
 	makeContents.c \
 	makeEndnotes.c \
 	examine_document.c \
+	input_transform.c \
 	liblouisutdml.c \
 	liblouisutdml.h \
 	logging.c \

@@ -6,6 +6,7 @@ pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = liblouisutdml.pc
 
 EXTRA_DIST = liblouisutdml.pc README.windows README.mac README
+EXTRA_DIST += scripts/snapshot-russian-tables.py
 
 WINDIST_FILES = liblouisutdml-$(VERSION)-win32.zip liblouisutdml-$(VERSION)-win64.zip
 

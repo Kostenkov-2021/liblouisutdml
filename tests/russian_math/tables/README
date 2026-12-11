@@ -1,0 +1,15 @@
+These unmodified tables are copied from the liblouis 3.40.0 release:
+https://github.com/liblouis/liblouis/releases/tag/v3.40.0
+
+They contain the complete include closure of ru-litbrl.ctb, unicode.dis and
+braille-patterns.cti. Copyright and license notices are preserved in each
+file. SHA256SUMS records their original bytes; .gitattributes disables line
+ending conversion for these fixtures.
+
+To refresh from a reviewed release, run from the project root:
+  python3 scripts/snapshot-russian-tables.py /path/to/liblouis-3.40.0/tables
+
+The formatter's configuration, semantics and extra rules are kept next to
+this directory. Tests use only these local fixtures, never installed tables
+or files from lbu_files. The test snapshots are intentional: editing the
+installed configuration must not silently change a regression test.

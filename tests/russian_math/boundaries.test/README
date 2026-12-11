@@ -1,0 +1,6 @@
+Mixed Russian text and inline MathML must preserve semantic-stack balance.
+
+After an inline formula, the caller still owns its semantic frame. Repeated
+paragraphs must neither underflow that stack (UBSan) nor join the last word
+of one paragraph directly to the first word of the next. The expected blank
+between "верно." and "Пусть" checks that boundary.

@@ -722,6 +722,10 @@ compileConfig (lbu_FileInfo * nested)
     "61",
     "compbrlHyphen",
     "62",
+    "mathTableLayout",
+    "63",
+    "inputTransform",
+    "64",
     "style",
     "90",
     NULL
@@ -1157,6 +1161,13 @@ compileConfig (lbu_FileInfo * nested)
 	      }
 	    ud->compbrl_hyphen_length = length;
 	  }
+	  break;
+	case 63:
+	  if ((k = checkValues (nested, yesNo)) != NOTFOUND)
+	    ud->math_table_layout = k;
+	  break;
+	case 64:
+	  ud->input_transform = alloc_string (nested->value);
 	  break;
 	case 90:
 	  {

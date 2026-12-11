@@ -9,7 +9,6 @@ SUBDIRS =					\
 	minSyllableWidth.test			\
 	mixed_content.test			\
 	nemeth_MathCAT			\
-	russian_math				\
 	orphanControl_01.test			\
 	orphanControl_02.test			\
 	page_numbering.test			\
@@ -19,6 +18,7 @@ SUBDIRS =					\
 	printPageNumberRange_02.test		\
 	printPageNumberRange_03.test		\
 	righthandpage_action.test		\
+	$(RUSSIAN_MATH_SUBDIR)			\
 	test_mathml_woluwe
 
 AM_CPPFLAGS =					\
@@ -136,27 +136,6 @@ dist_suite_TESTS =				\
 	mathml_nemeth/munderover_01.test	\
 	mathml_nemeth/munderover_02.test	\
 	mathml_nemeth/munderover_03.test	\
-	russian_math/alphabets.test		\
-	russian_math/arithmetic.test		\
-	russian_math/boundaries.test		\
-	russian_math/brackets.test		\
-	russian_math/extensions.test		\
-	russian_math/algebraic_fraction.test	\
-	russian_math/functions.test		\
-	russian_math/functions_analysis.test	\
-	russian_math/marks_geometry.test	\
-	russian_math/geometry.test		\
-	russian_math/sets_logic.test		\
-	russian_math/layouts.test		\
-	russian_math/fraction.test		\
-	russian_math/formatting.test		\
-	russian_math/multiscripts.test		\
-	russian_math/operators.test		\
-	russian_math/root.test			\
-	russian_math/scripts.test		\
-	russian_math/variants.test		\
-	russian_math/regressions.test		\
-	russian_math/mathml_layouts.test	\
 	minSyllableWidth.test			\
 	mixed_content.test			\
 	nemeth_MathCAT/above_and_below_88_2.test			\
@@ -653,3 +632,41 @@ EXTRA_DIST = README $(TEST_LOG_COMPILER_SCRIPT)
 TESTS_ENVIRONMENT =									\
 	LD_LIBRARY_PATH=$(abs_top_builddir)/liblouisutdml/.libs:$$LD_LIBRARY_PATH	\
 	PATH=$(abs_top_builddir)/tools:$$PATH
+
+if HAVE_LIBXSLT
+RUSSIAN_MATH_SUBDIR = russian_math
+dist_suite_TESTS += \
+	russian_math/algebraic_fraction.test \
+	russian_math/alphabets.test \
+	russian_math/arithmetic.test \
+	russian_math/boundaries.test \
+	russian_math/brackets.test \
+	russian_math/extensions.test \
+	russian_math/formatting.test \
+	russian_math/fraction.test \
+	russian_math/functions.test \
+	russian_math/functions_analysis.test \
+	russian_math/geometry.test \
+	russian_math/layouts.test \
+	russian_math/marks_geometry.test \
+	russian_math/mathml_layouts.test \
+	russian_math/multiscripts.test \
+	russian_math/operators.test \
+	russian_math/regressions.test \
+	russian_math/root.test \
+	russian_math/scripts.test \
+	russian_math/sets_logic.test \
+	russian_math/variants.test
+endif
+
+if HAVE_LIBXSLT
+TEST_EXTENSIONS += .sh
+SH_LOG_COMPILER = $(SHELL)
+TESTS += test_input_transform.sh
+endif
+EXTRA_DIST += test_input_transform.sh \
+	input_transform/liblouisutdml.ini \
+	input_transform/semantics.sem \
+	input_transform/identity.cti \
+	input_transform/nabcc.dis \
+	input_transform/whitespace.cti

@@ -1,8 +1,8 @@
 # Russian literary and mathematical Braille for current Liblouis.
 #
 # ru-litbrl.ctb supplies Russian text, numeric modes and alphabet switching.
-# russian-math.uti carries formatter-only extensions and mirrors the current
-# structured-math contract used by ru-litbrl.ctb.
+# russian-math.uti carries only formatter-specific extensions to the
+# structured-math contract supplied by ru-litbrl.ctb (liblouis >= 3.39.0).
 
 include ru-litbrl.ctb
 include russian-math.uti

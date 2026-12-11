@@ -36,6 +36,11 @@ compiling, you should chose between 16- and 32-bit Unicode, as
 described in the README file and the documentation. liblouisutdml
 inherits this choice from liblouis.
 
+Optional XSLT 1.0 input preprocessing requires libxslt development files.
+Configure with `--with-xslt` to require this support, or `--without-xslt` to
+omit it. The default detects libxslt automatically. The Russian configuration
+requires this support and liblouis >= 3.39.0 for its mathematical tables.
+
 After unpacking the distribution tarball for liblouisutdml go to the
 directory it creates. After running `configure` run `make` and `make
 install`. You will need root privileges for the installation step.

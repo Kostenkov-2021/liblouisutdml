@@ -758,6 +758,15 @@ of standard Grade Two.
 @setting{MathexpTable, nemeth.ctb}
 This is the table used to translate mathematical expressions.
 
+@setting{mathTableLayout, no}
+Set this to @code{yes} when the mathematical semantic actions emit
+@code{\ec} and @code{\er} column and row markers that must survive
+translation unchanged. Mathematical text between markers is translated
+separately. For aligned columns, the edit pass is bypassed to preserve
+the spacing of the layout. The default is @code{no}, which retains the
+ordinary mathematical translation and edit pass. The Russian configuration
+enables this setting.
+
 @setting{editTable, nemeth_edit.ctb}
 When the output includes both mathematics and text there may be errors
 where one type of translation directly follows another. The editTable
@@ -771,6 +780,21 @@ removes these errors.
 This section provides various information for the processing of xml files.
 
 @table @code
+
+@setting{inputTransform, filename.xsl}
+Optionally transform the input XML before semantic matching. The filename
+is resolved through the configuration search paths. It must name a
+self-contained XSLT 1.0 stylesheet producing one XML document element.
+Stylesheet DTDs, imports, includes, and runtime access to other files or
+network resources are not supported. No stylesheet is selected by default;
+XML stylesheet processing instructions do not enable this setting.
+
+This setting requires libxslt support. Configure with @code{--with-xslt}
+to require it, or @code{--without-xslt} to omit it; by default it is enabled
+when libxslt is available. The Russian configuration uses
+@file{russian-math.xsl} for contextual MathML structure while generic
+semantic actions handle traversal and liblouis tables handle character
+translation.
 
 @setting{semanticFiles, *\,nemeth.sem}
 This setting gives a list of semantic-action files. These files are

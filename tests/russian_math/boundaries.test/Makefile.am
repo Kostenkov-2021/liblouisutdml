@@ -1,1 +1,1 @@
-EXTRA_DIST = expected.txt input.xml
+EXTRA_DIST = expected.txt input.xml README

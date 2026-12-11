@@ -155,6 +155,11 @@ malformed or contain illegal characters");
       cleanupLibxml ();
       return 0;
     }
+  if (!(ud->mode & convertOnly) && !transform_input_document ())
+    {
+      cleanupLibxml ();
+      return 0;
+    }
   rootElement = xmlDocGetRootElement (ud->doc);
   if (rootElement == NULL)
     {

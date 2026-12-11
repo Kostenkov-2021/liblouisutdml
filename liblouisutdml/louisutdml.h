@@ -180,6 +180,8 @@ typedef struct
   int has_music;
   int has_cdata;
   int has_pagebreak;
+  int math_table_layout;
+  const char *input_transform;
   Encoding input_encoding;
   Encoding output_encoding;
   Encoding input_text_encoding;
@@ -334,6 +336,7 @@ int read_configuration_file (const char *configFileName,
 int config_compileSettings (const char *fileName);
 int do_xpath_expr ();
 int examine_document (xmlNode * node);
+int transform_input_document (void);
 int transcribe_document (xmlNode * node);
 int transcribe_math (xmlNode * node, int action);
 int transcribe_computerCode (xmlNode * node, int action);

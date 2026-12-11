@@ -1,0 +1,64 @@
+# Formatter-specific Russian mathematical Braille additions.
+# Requires ru-litbrl.ctb from liblouis >= 3.39.0 (which includes ru-math.uti).
+# These tokens are private to the formatter; character translation belongs
+# to liblouis. Do not copy upstream ru-math.uti definitions here.
+#
+# Copyright (C) 2020-2022, 2025 Andrey Yakuboy <braille@yakuboy.ru>
+# Copyright (C) 2026 Danil Kostenkov <danilkostenkov38@gmail.com>
+# Licensed under LGPL-2.1-or-later.
+
+noback always \xf55c 345
+replace \xf51f
+replace \xf52f
+noback always \xf557 456-345
+noback always \xf558 456-246
+noback always \xf559 456-145
+noback always \xf5a0 5-246
+noback always \xf5a1 45-246
+noback always \xf5a2 12346
+noback always \xf5a3 4-12346
+noback always \xf5a4 56-256
+noback always \xf5a5 56-356
+noback always \xf5a6 56-36
+noback always \xf5a7 4-356
+noback always \xf5a8 2356-345
+noback always \xf5a9 236-2356
+noback always \xf5aa 236-2356-345
+noback always \xf5ab 1246-3
+noback always \xf5ac 1246-26
+noback always \xf5ad 456-456
+noback always \xf5ae 3456-3
+noback always \xf5af 26
+noback always \xf5c0 236
+noback always \xf5c1 36
+noback always \xf5c2 235
+
+# Explicit alphabet runs selected by the structural preprocessor.
+noback always \xf5d0 6
+noback always \xf5d1 46
+noback always \xf600 1
+noback always \xf601 12
+noback always \xf602 14
+noback always \xf603 145
+noback always \xf604 15
+noback always \xf605 124
+noback always \xf606 1245
+noback always \xf607 125
+noback always \xf608 24
+noback always \xf609 245
+noback always \xf60a 13
+noback always \xf60b 123
+noback always \xf60c 134
+noback always \xf60d 1345
+noback always \xf60e 135
+noback always \xf60f 1234
+noback always \xf610 12345
+noback always \xf611 1235
+noback always \xf612 234
+noback always \xf613 2345
+noback always \xf614 136
+noback always \xf615 1236
+noback always \xf616 2456
+noback always \xf617 1346
+noback always \xf618 13456
+noback always \xf619 1356

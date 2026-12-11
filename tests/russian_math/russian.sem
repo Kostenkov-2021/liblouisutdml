@@ -1,0 +1,99 @@
+# Generic MathML semantics after russian-math.xsl preprocessing.
+# Requires liblouis >= 3.39.0. Licensed under LGPL-3.0-or-later.
+
+namespaces math=http://www.w3.org/1998/Math/MathML
+generic rtoken
+
+math math \xf32e,\*\xf32f
+generic semantics
+generic mstyle
+
+generic mi \es
+generic mn \es
+generic mo \es
+generic mtext
+generic ms
+generic mrow
+
+msub msub ,\xf320,\xf402\xf320
+msup msup ,\xf321,\xf402\xf321
+msubsup msubsup ,\xf320,\xf321,\xf402\xf321
+
+msqrt msqrt \xf32a\xf402\xf321,\*\xf32b
+reverse mroot \xf32a,\xf402\xf321,\xf32b
+
+munder munder ,\xf322,\xf402\xf322
+mover mover ,\xf323,\xf402\xf323
+munderover munderover ,\xf322,\xf402\xf322\xf323,\xf402\xf323
+
+generic none
+generic mprescripts
+
+generic &xpath(//math:mspace[@linebreak='newline'][@width='0' or @width='0em']) \xf506
+generic &xpath(//math:mspace[@linebreak='newline'][not(@width='0' or @width='0em')]) \xf507
+generic mspace
+generic &xpath(//math:mo[@linebreak='newline'][(@lspace='0' or @lspace='0em') and (@rspace='0' or @rspace='0em')]) \*\xf506
+generic &xpath(//math:mo[@linebreak='newline'][not((@lspace='0' or @lspace='0em') and (@rspace='0' or @rspace='0em'))]) \*\xf507
+
+generic &xpath(//math:mo[string-length(normalize-space(.))=1][contains('.,;:!?',normalize-space(.))][not(normalize-space(.)=',' and preceding-sibling::*[1][self::math:mn] and following-sibling::*[1][self::math:mn])][not(normalize-space(.)=',' and preceding-sibling::*[1][self::math:mo and (normalize-space(.)='…' or normalize-space(.)='...')])]) \xf328,\*
+generic &xpath(//math:mo[@linebreak='newline'][string-length(normalize-space(.))=1][contains('.,;:!?',normalize-space(.))][(@lspace='0' or @lspace='0em') and (@rspace='0' or @rspace='0em')]) \xf328,\*\xf506
+generic &xpath(//math:mo[@linebreak='newline'][string-length(normalize-space(.))=1][contains('.,;:!?',normalize-space(.))][not((@lspace='0' or @lspace='0em') and (@rspace='0' or @rspace='0em'))]) \xf328,\*\xf507
+
+generic mi,mathvariant,italic \xf590,\*\xf590
+generic mi,mathvariant,bold \xf591,\*\xf591
+generic mi,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+generic mn,mathvariant,italic \xf590,\*\xf590
+generic mn,mathvariant,bold \xf591,\*\xf591
+generic mn,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+generic mo,mathvariant,italic \xf590,\*\xf590
+generic mo,mathvariant,bold \xf591,\*\xf591
+generic mo,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+generic mtext,mathvariant,italic \xf590,\*\xf590
+generic mtext,mathvariant,bold \xf591,\*\xf591
+generic mtext,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+generic ms,mathvariant,italic \xf590,\*\xf590
+generic ms,mathvariant,bold \xf591,\*\xf591
+generic ms,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+generic mstyle,mathvariant,italic \xf590,\*\xf590
+generic mstyle,mathvariant,bold \xf591,\*\xf591
+generic mstyle,mathvariant,bold-italic \xf591\xf590,\*\xf590\xf591
+
+matrix mtable
+mtd mtd \*\ec
+generic &xpath(//math:mtable[@data-braille-frame='joining' or @data-braille-frame='joining-left' or contains(@intent,':joining-frame-left') or contains(@intent,':joining-frame')]/math:mtr[count(../math:mtr)=1]) \xf570\x0020,\*\er
+generic &xpath(//math:mtable[@data-braille-frame='joining' or @data-braille-frame='joining-left' or contains(@intent,':joining-frame-left') or contains(@intent,':joining-frame')]/math:mtr[position()=1 and count(../math:mtr)>1]) \xf572\x0020,\*\er
+generic &xpath(//math:mtable[@data-braille-frame='joining' or @data-braille-frame='joining-left' or contains(@intent,':joining-frame-left') or contains(@intent,':joining-frame')]/math:mtr[position()>1 and position()<last()]) \xf573\x0020,\*\er
+generic &xpath(//math:mtable[@data-braille-frame='joining' or @data-braille-frame='joining-left' or contains(@intent,':joining-frame-left') or contains(@intent,':joining-frame')]/math:mtr[position()=last() and position()>1]) \xf574\x0020,\*\er
+generic &xpath(//math:mtable[@data-braille-frame='joining-right' or contains(@intent,':joining-frame-right')]/math:mtr[count(../math:mtr)=1]) \*\x0020\xf571\er
+generic &xpath(//math:mtable[@data-braille-frame='joining-right' or contains(@intent,':joining-frame-right')]/math:mtr[position()=1 and count(../math:mtr)>1]) \*\x0020\xf575\er
+generic &xpath(//math:mtable[@data-braille-frame='joining-right' or contains(@intent,':joining-frame-right')]/math:mtr[position()>1 and position()<last()]) \*\x0020\xf576\er
+generic &xpath(//math:mtable[@data-braille-frame='joining-right' or contains(@intent,':joining-frame-right')]/math:mtr[position()=last() and position()>1]) \*\x0020\xf577\er
+mtr mtr \*\er
+
+generic msrow
+generic msgroup
+generic msline
+generic mscarries
+generic mscarry
+
+skip annotation
+skip annotation-xml
+skip merror
+skip mphantom
+no math,display
+no math,display,block
+no math,display,inline
+no math,xmlns
+no mfenced,close
+no mfenced,open
+no mfenced,separators
+no mi,mathvariant
+no mstyle,mathvariant
+no mn,mathvariant
+no mo,mathvariant
+no mtext,mathvariant
+no ms,mathvariant
+no mover,accent
+no munder,accentunder
+no munderover,accent
+no munderover,accentunder

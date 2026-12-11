@@ -8,5 +8,6 @@ Name: liblouisutdml
 Description: a braille XML transcriber with UTDML
 Version: @VERSION@
 Requires: liblouis
+Requires.private: libxml-2.0 @XSLT_REQUIRES@
 Libs: -L${libdir} -llouisutdml
 Cflags: -I${includedir}/liblouisutdml

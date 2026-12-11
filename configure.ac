@@ -51,6 +51,25 @@ AM_CONDITIONAL([HAVE_HELP2MAN], [test x$HELP2MAN = xhelp2man])
 
 PKG_CHECK_MODULES(BASE_DEPENDENCIES, [liblouis >= 3.28.0, libxml-2.0])
 
+AC_ARG_WITH([xslt], AS_HELP_STRING([--with-xslt],
+  [enable optional input transformations with libxslt (default: auto)]),
+  [], [with_xslt=auto])
+AS_CASE([$with_xslt], [yes|no|auto], [],
+  [AC_MSG_ERROR([--with-xslt expects yes, no or auto])])
+have_libxslt=no
+XSLT_REQUIRES=
+AS_IF([test "x$with_xslt" != xno], [
+  PKG_CHECK_MODULES([XSLT], [libxslt >= 1.1.28], [have_libxslt=yes], [
+    AS_IF([test "x$with_xslt" = xyes], [AC_MSG_ERROR([$XSLT_PKG_ERRORS])])
+  ])
+])
+AS_IF([test "x$have_libxslt" = xyes], [
+  AC_DEFINE([HAVE_LIBXSLT], [1], [Define when input transformations are enabled])
+  XSLT_REQUIRES=libxslt
+])
+AC_SUBST([XSLT_REQUIRES])
+AM_CONDITIONAL([HAVE_LIBXSLT], [test "x$have_libxslt" = xyes])
+
 # Checks for libraries.
 
 # Checks for header files.

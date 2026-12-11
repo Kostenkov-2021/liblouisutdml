@@ -33,6 +33,7 @@ lbu_files_DATA =				\
 	preferences.cfg				\
 	russian.cfg				\
 	russian.ctb				\
+	russian-math.xsl			\
 	russian-math.uti			\
 	russian.sem				\
 	russian_edit.ctb			\
